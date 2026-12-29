@@ -1,0 +1,792 @@
+!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Joki Trading — Manajemen Akun Profesional (Valetax)</title>
+    <!-- Memuat font Inter untuk keterbacaan modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat ikon Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },: {
+                        dark: {
+                            950: '#05070C',
+                            900: '#070A0F',
+                            800: '#0E1522',
+                            700: '#162033',
+                        },
+                        gold: {
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        emerald: {
+                            300: '#6EE7B7',
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #070A0F;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        /* Latar belakang utama bernuansa broker Valetax */
+        .valetax-bg {
+            background-color: #060911;
+            background-image:
+                radial-gradient(ellipse 80% 55% at 50% -10%, rgba(245, 158, 11, 0.16), transparent 65%),
+                radial-gradient(ellipse 55% 45% at 88% 20%, rgba(16, 185, 129, 0.13), transparent 60%),
+                radial-gradient(ellipse 50% 40% at 12% 35%, rgba(56, 189, 248, 0.08), transparent 60%),
+                linear-gradient(to bottom, rgba(6, 9, 17, 0.72), rgba(7, 10, 15, 0.96));
+        }
+        .valetax-grid-overlay {
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+        }
+        .valetax-watermark {
+            pointer-events: none;
+            user-select: none;
+            letter-spacing: 0.38em;
+            color: rgba(245, 158, 11, 0.035);
+        }
+        .glass-card {
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.86) 0%, rgba(10, 15, 26, 0.92) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gold-glow {
+            box-shadow: 0 0 40px -10px rgba(245, 158, 11, 0.32);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #F59E0B;
+            border: 3px solid #070A0F;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #F59E0B;
+            border: 3px solid #070A0F;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+        }
+    </style>
+</head>
+<body class="valetax-bg antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+    <!-- ========================
+         NAVBAR
+    ========================= -->
+    <header class="sticky top-0 z-40 bg-dark-950/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-emerald-500 flex items-center justify-center text-dark-950 font-extrabold shadow-lg shadow-gold-500/20">
+                    AJ
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-sm sm:text-base font-extrabold tracking-tight text-white group-hover:text-gold-300 transition-colors">
+                        Apex Joki Trading
+                    </span>
+                    <span class="block text-[10px] font-medium text-emerald-400 tracking-wider uppercase">
+                        Valetax MT5 Desk
+                    </span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+                <a href="#keunggulan" class="hover:text-gold-300 transition-colors">Keunggulan</a>
+                <a href="#kalkulator" class="hover:text-gold-300 transition-colors">Kalkulator</a>
+                <a href="#paket" class="hover:text-gold-300 transition-colors">Paket</a>
+                <a href="#testimoni" class="hover:text-gold-300 transition-colors">Testimoni</a>
+                <a href="#faq" class="hover:text-gold-300 transition-colors">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a data-wa-cta href="https://wa.me/6287753419116" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 text-sm font-bold transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>087753419116</span>
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2.5 rounded-xl bg-dark-800 border border-white/10 text-gray-200 hover:text-gold-300">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-dark-950/95 px-4 py-4 space-y-2 text-sm">
+            <a href="#keunggulan" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-white/5">Keunggulan</a>
+            <a href="#kalkulator" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-white/5">Kalkulator</a>
+            <a href="#paket" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-white/5">Paket</a>
+            <a href="#testimoni" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-white/5">Testimoni</a>
+            <a href="#faq" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-white/5">FAQ</a>
+            <a data-wa-cta href="https://wa.me/6287753419116" target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-500 text-dark-950 font-bold">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Chat WhatsApp 087753419116
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========================
+             1. HERO SECTION (LATAR VALETAX + CHART OVERLAY)
+        ========================= -->
+        <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+            <!-- Overlay Grid & Candlestick Abstract Background Valetax -->
+            <div class="absolute inset-0 valetax-grid-overlay pointer-events-none" aria-hidden="true"></div>
+            <svg class="absolute inset-x-0 top-6 w-full h-[460px] opacity-30 pointer-events-none" viewBox="0 0 1440 460" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="valetaxAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="valetaxLineGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.15" />
+                        <stop offset="50%" stop-color="#10B981" stop-opacity="0.7" />
+                        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.55" />
+                    </linearGradient>
+                </defs>
+                <path d="M0 370 C 180 350, 260 280, 430 295 C 610 310, 710 190, 910 215 C 1090 238, 1240 130, 1440 105 L 1440 460 L 0 460 Z" fill="url(#valetaxAreaGrad)" />
+                <path d="M0 370 C 180 350, 260 280, 430 295 C 610 310, 710 190, 910 215 C 1090 238, 1240 130, 1440 105" stroke="url(#valetaxLineGrad)" stroke-width="2" />
+                <g opacity="0.55">
+                    <line x1="180" y1="310" x2="180" y2="395" stroke="#10B981" stroke-width="1.5" />
+                    <rect x="174" y="330" width="12" height="36" rx="2" fill="#10B981" fill-opacity="0.35" stroke="#10B981" />
+                    <line x1="340" y1="255" x2="340" y2="340" stroke="#F59E0B" stroke-width="1.5" />
+                    <rect x="334" y="278" width="12" height="32" rx="2" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" />
+                    <line x1="560" y1="220" x2="560" y2="320" stroke="#10B981" stroke-width="1.5" />
+                    <rect x="554" y="242" width="12" height="44" rx="2" fill="#10B981" fill-opacity="0.35" stroke="#10B981" />
+                    <line x1="820" y1="165" x2="820" y2="265" stroke="#10B981" stroke-width="1.5" />
+                    <rect x="814" y="188" width="12" height="42" rx="2" fill="#10B981" fill-opacity="0.35" stroke="#10B981" />
+                    <line x1="1080" y1="130" x2="1080" y2="230" stroke="#F59E0B" stroke-width="1.5" />
+                    <rect x="1074" y="152" width="12" height="38" rx="2" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" />
+                    <line x1="1290" y1="80" x2="1290" y2="185" stroke="#10B981" stroke-width="1.5" />
+                    <rect x="1284" y="102" width="12" height="48" rx="2" fill="#10B981" fill-opacity="0.4" stroke="#10B981" />
+                </g>
+            </svg>
+            <!-- Watermark halus Valetax -->
+            <div class="valetax-watermark absolute inset-x-0 top-24 text-center font-extrabold text-5xl sm:text-7xl lg:text-8xl uppercase" aria-hidden="true">
+                VALETAX
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-dark-800/90 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Kompatibel Akun MT5 Broker Valetax</span>
+                        <span class="text-gray-600">•</span>
+                        <span class="text-emerald-300 font-semibold">Modal Minimum $100 USD</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                        Joki Trading Profesional dengan
+                        <span class="bg-gradient-to-r from-gold-300 via-gold-400 to-emerald-400 bg-clip-text text-transparent">
+                            Disiplin Risiko Terukur
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                        Serahkan eksekusi harian kepada trader berpengalaman dengan manajemen risiko ketat, transparansi laporan, dan <strong class="text-white">modal minimum $100 USD</strong>. Dirancang agar selaras dengan eksekusi akun <span class="text-gold-300 font-semibold">MT5 Valetax</span> (dana tetap di akun pribadi Anda).
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                        <a data-wa-cta href="https://wa.me/6287753419116" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-dark-950 font-extrabold gold-glow transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Mulai Joki via WhatsApp</span>
+                        </a>
+                        <a href="#kalkulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl glass-card hover:border-gold-500/40 text-white font-semibold transition-all">
+                            <i data-lucide="calculator" class="w-5 h-5 text-gold-400"></i>
+                            <span>Hitung Estimasi Profit</span>
+                        </a>
+                    </div>
+
+                    <!-- Metrik Ringkas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-left">
+                        <div class="glass-card rounded-2xl p-4">
+                            <div class="text-xs text-gray-400">Modal Minimum</div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-gold-300 mt-0.5">$100 USD</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4">
+                            <div class="text-xs text-gray-400">Broker Utama</div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Valetax</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4">
+                            <div class="text-xs text-gray-400">Kontrol Dana</div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-0.5">100% Milik Anda</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4">
+                            <div class="text-xs text-gray-400">WhatsApp Desk</div>
+                            <div class="text-base sm:text-lg font-extrabold text-white mt-1">087753419116</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             2. KEUNGGULAN LAYANAN
+        ========================= -->
+        <section id="keunggulan" class="py-20 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-gold-400 font-semibold text-xs tracking-widest uppercase">Mengapa Memilih Kami</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Sistem Eksekusi Terstruktur untuk Akun Valetax</h2>
+                    <p class="text-gray-400 mt-3 text-sm sm:text-base">Fokus pada perlindungan ekuitas, pembatasan lot proporsional, dan pencatatan riwayat transaksi yang rapi.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-4">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Akses Trading Saja (No Withdraw)</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Kami hanya menggunakan Investor/Trading password sesuai prosedur keamanan akun Anda. Deposit dan penarikan tetap di bawah kendali penuh pemilik akun Valetax.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 mb-4">
+                            <i data-lucide="sliders" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Money Management Ketat</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Ukuran lot disesuaikan dengan saldo mulai $100 USD, lengkap dengan batas kerugian harian (daily loss cap) agar akun tidak over-exposed saat rilis berita.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-300 mb-4">
+                            <i data-lucide="file-bar-chart-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Laporan Harian &amp; Transparan</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Rekap posisi terbuka, rasio profit sharing sesuai paket, serta evaluasi mingguan dikirimkan langsung melalui WhatsApp resmi 087753419116.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             3. KALKULATOR ESTIMASI PROFIT INTERAKTIF
+        ========================= -->
+        <section id="kalkulator" class="py-20 border-t border-white/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-emerald-400 font-semibold text-xs tracking-widest uppercase">Simulasi Interaktif</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Kalkulator Estimasi Profit</h2>
+                    <p class="text-gray-400 mt-2 text-sm sm:text-base">Modal minimum <strong class="text-gold-300">$100 USD</strong>. Simulasi ini bersifat ilustrasi edukatif dan bukan jaminan hasil masa depan.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 sm:p-10 border border-gold-500/20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Kontrol Input -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="capital-input" class="text-sm font-semibold text-gray-200">Modal Awal (USD)</label>
+                                    <span class="text-xs text-gold-300 font-medium">Min. $100 USD</span>
+                                </div>
+                                <div class="relative flex items-center">
+                                    <span class="absolute left-4 text-gold-400 font-bold">$</span>
+                                    <input id="capital-input" type="number" min="100" max="50000" step="50" value="100" class="w-full pl-9 pr-20 py-3.5 rounded-xl bg-dark-950/90 border border-white/15 focus:border-gold-400 focus:outline-none text-white font-bold text-lg">
+                                    <span class="absolute right-4 text-xs font-semibold text-gray-400">USD</span>
+                                </div>
+                                <input id="capital-range" type="range" min="100" max="10000" step="50" value="100" class="w-full mt-4 accent-gold-500 cursor-pointer">
+                                <p id="capital-notice" class="hidden mt-2 text-xs text-amber-300 font-medium"></p>
+                            </div>
+
+                            <!-- Pilihan Paket -->
+                            <div>
+                                <span class="block text-sm font-semibold text-gray-200 mb-2.5">Pilih Paket Layanan</span>
+                                <div class="grid grid-cols-3 gap-2.5" id="package-selector">
+                                    <button type="button" data-package="Starter" data-share="30" data-rate="18" class="pkg-btn py-3 px-3 rounded-xl border border-gold-500 bg-gold-500/15 text-gold-300 font-bold text-xs sm:text-sm transition-all">
+                                        Starter
+                                        <span class="block text-[11px] font-normal text-gray-300">Bagi hasil 70/30</span>
+                                    </button>
+                                    <button type="button" data-package="Pro" data-share="25" data-rate="28" class="pkg-btn py-3 px-3 rounded-xl border border-white/10 bg-dark-950/70 text-gray-300 hover:border-gold-500/40 font-bold text-xs sm:text-sm transition-all">
+                                        Pro
+                                        <span class="block text-[11px] font-normal text-gray-400">Bagi hasil 75/25</span>
+                                    </button>
+                                    <button type="button" data-package="VIP" data-share="20" data-rate="38" class="pkg-btn py-3 px-3 rounded-xl border border-white/10 bg-dark-950/70 text-gray-300 hover:border-gold-500/40 font-bold text-xs sm:text-sm transition-all">
+                                        VIP
+                                        <span class="block text-[11px] font-normal text-gray-400">Bagi hasil 80/20</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Preset Target Bulanan -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="rate-range" class="text-sm font-semibold text-gray-200">Asumsi Target Bulanan</label>
+                                    <span id="rate-label" class="text-sm font-bold text-emerald-400">18% / bulan</span>
+                                </div>
+                                <input id="rate-range" type="range" min="8" max="50" step="2" value="18" class="w-full accent-emerald-500 cursor-pointer">
+                                <div class="flex gap-2 mt-2.5">
+                                    <button type="button" data-rate-preset="15" class="rate-preset px-3 py-1 rounded-lg text-xs bg-dark-800 border border-white/10 text-gray-300 hover:border-emerald-400">15%</button>
+                                    <button type="button" data-rate-preset="25" class="rate-preset px-3 py-1 rounded-lg text-xs bg-dark-800 border border-white/10 text-gray-300 hover:border-emerald-400">25%</button>
+                                    <button type="button" data-rate-preset="35" class="rate-preset px-3 py-1 rounded-lg text-xs bg-dark-800 border border-white/10 text-gray-300 hover:border-emerald-400">35%</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hasil Simulasi -->
+                        <div class="lg:col-span-5 rounded-2xl bg-dark-950/90 border border-white/10 p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Ringkasan Simulasi</span>
+                                <span id="summary-pkg-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                                    Starter
+                                </span>
+                            </div>
+
+                            <div class="space-y-3 pt-2 border-t border-white/10 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Modal Terpilih</span>
+                                    <span id="out-capital" class="font-bold text-white">$100 USD</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Estimasi Profit Kotor / bln</span>
+                                    <span id="out-gross" class="font-bold text-emerald-400">+$18.00 USD</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Porsi Joki (<span id="out-share-pct">30%</span>)</span>
+                                    <span id="out-fee" class="font-semibold text-gold-300">-$5.40 USD</span>
+                                </div>
+                                <div class="flex justify-between pt-3 border-t border-white/10 text-base">
+                                    <span class="font-semibold text-white">Estimasi Bersih Klien</span>
+                                    <span id="out-net" class="font-extrabold text-emerald-300">+$12.60 USD</span>
+                                </div>
+                            </div>
+
+                            <a id="calc-wa-btn" data-wa-cta href="https://wa.me/6287753419116" target="_blank" rel="noopener noreferrer" class="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-extrabold transition-colors">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Simulasi ke WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             4. PAKET LAYANAN
+        ========================= -->
+        <section id="paket" class="py-20 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-gold-400 font-semibold text-xs tracking-widest uppercase">Skema Kerja Sama</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Paket Joki Trading Valetax</h2>
+                    <p class="text-gray-400 mt-2 text-sm sm:text-base">Semua paket berlaku dengan modal minimum <strong class="text-white">$100 USD</strong>.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Starter -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-gray-400">Paket 01</div>
+                            <h3 class="text-2xl font-extrabold text-white mt-1">Starter</h3>
+                            <p class="text-sm text-gray-400 mt-2">Cocok untuk pemula yang menguji eksekusi akun Valetax.</p>
+                            <div class="py-6 my-6 border-y border-white/10">
+                                <div class="text-xs text-gray-400">Modal Minimum</div>
+                                <div class="text-3xl font-extrabold text-gold-300">$100 USD</div>
+                                <div class="text-xs text-emerald-400 mt-1 font-semibold">Bagi Hasil 70% Klien / 30% Joki</div>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Kompatibel MT5 Valetax</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Lot konservatif &amp; Stop Loss aktif</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Laporan rekap harian via WA</li>
+                            </ul>
+                        </div>
+                        <button type="button" data-select-package="Starter" data-share="30" data-rate="18" class="select-pkg-btn mt-8 w-full py-3.5 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-dark-950 text-white font-bold transition-colors">
+                            Pilih Paket Starter
+                        </button>
+                    </div>
+
+                    <!-- Pro -->
+                    <div class="glass-card rounded-3xl p-7 border-2 border-gold-500/60 gold-glow flex flex-col justify-between relative">
+                        <span class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-gold-500 text-dark-950 text-xs font-extrabold">Paling Populer</span>
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-gold-300">Paket 02</div>
+                            <h3 class="text-2xl font-extrabold text-white mt-1">Pro</h3>
+                            <p class="text-sm text-gray-400 mt-2">Keseimbangan pertumbuhan ekuitas dan kontrol risiko intraday.</p>
+                            <div class="py-6 my-6 border-y border-white/10">
+                                <div class="text-xs text-gray-400">Modal Minimum</div>
+                                <div class="text-3xl font-extrabold text-gold-300">$100 USD</div>
+                                <div class="text-xs text-emerald-400 mt-1 font-semibold">Bagi Hasil 75% Klien / 25% Joki</div>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Semua fitur paket Starter</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Prioritas sesi London &amp; New York</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Evaluasi risiko mingguan</li>
+                            </ul>
+                        </div>
+                        <button type="button" data-select-package="Pro" data-share="25" data-rate="28" class="select-pkg-btn mt-8 w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-dark-950 font-extrabold transition-colors">
+                            Pilih Paket Pro
+                        </button>
+                    </div>
+
+                    <!-- VIP -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Paket 03</div>
+                            <h3 class="text-2xl font-extrabold text-white mt-1">VIP</h3>
+                            <p class="text-sm text-gray-400 mt-2">Pendampingan khusus dengan porsi profit terbesar untuk klien.</p>
+                            <div class="py-6 my-6 border-y border-white/10">
+                                <div class="text-xs text-gray-400">Modal Minimum</div>
+                                <div class="text-3xl font-extrabold text-gold-300">$100 USD</div>
+                                <div class="text-xs text-emerald-400 mt-1 font-semibold">Bagi Hasil 80% Klien / 20% Joki</div>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Semua fitur paket Pro</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Jalur konsultasi langsung senior trader</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Pengaturan batas drawdown kustom</li>
+                            </ul>
+                        </div>
+                        <button type="button" data-select-package="VIP" data-share="20" data-rate="38" class="select-pkg-btn mt-8 w-full py-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-dark-950 border border-emerald-500/40 font-bold transition-colors">
+                            Pilih Paket VIP
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             5. TESTIMONI KLIEN
+        ========================= -->
+        <section id="testimoni" class="py-20 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-emerald-400 font-semibold text-xs tracking-widest uppercase">Ulasan Pengguna</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Pengalaman Klien di Akun Valetax</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-1 text-gold-400 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4">"Mulai dari modal $100 di Valetax MT5. Eksekusinya tidak asal buka lot dan rekap harian di WhatsApp selalu jelas."</p>
+                        <div class="text-sm font-bold text-white">Rizky Pratama</div>
+                        <div class="text-xs text-gray-400">Surabaya • Paket Starter</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-1 text-gold-400 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4">"Yang paling saya suka adalah dana tetap di akun sendiri. Komunikasi lewat 087753419116 juga responsif."</p>
+                        <div class="text-sm font-bold text-white">Dewi Anggraini</div>
+                        <div class="text-xs text-gray-400">Bandung • Paket Pro</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-1 text-gold-400 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold-400"></i>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4">"Kalkulatornya membantu menyesuaikan ekspektasi. Disiplin cut loss saat volatilitas tinggi sangat terasa."</p>
+                        <div class="text-sm font-bold text-white">Hendra Wijaya</div>
+                        <div class="text-xs text-gray-400">Jakarta • Paket VIP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             6. FAQ ACCORDION
+        ========================= -->
+        <section id="faq" class="py-20 border-t border-white/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-gold-400 font-semibold text-xs tracking-widest uppercase">Pertanyaan Umum</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">FAQ Joki Trading</h2>
+                </div>
+
+                <div class="space-y-3" id="faq-list">
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-white">
+                            <span>Berapa modal minimum untuk mulai?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-gray-300 leading-relaxed">
+                            Modal minimum adalah <strong class="text-gold-300">$100 USD</strong> di seluruh paket (Starter, Pro, maupun VIP).
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-white">
+                            <span>Apakah layanan ini mendukung broker Valetax?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-gray-300 leading-relaxed">
+                            Ya, eksekusi kami dirancang agar kompatibel dengan akun MetaTrader 5 (MT5) Valetax. Pastikan server, leverage, dan jenis akun sudah diverifikasi bersama tim kami.
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-white">
+                            <span>Bagaimana cara konsultasi dan pendaftaran?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-gray-300 leading-relaxed">
+                            Klik tombol WhatsApp mana saja untuk terhubung langsung ke nomor <strong class="text-emerald-300">087753419116</strong> dengan pesan otomatis berisi paket dan modal yang Anda pilih.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             7. KONSULTASI & DISCLAIMER RISIKO
+        ========================= -->
+        <section id="kontak" class="relative py-16 border-t border-white/10 overflow-hidden">
+            <div class="valetax-watermark absolute -bottom-6 right-4 font-extrabold text-6xl sm:text-8xl uppercase" aria-hidden="true">
+                VALETAX
+            </div>
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-dark-800/95 via-dark-900/95 to-[#08131d] border border-gold-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2">
+                            <span class="text-gold-400 font-semibold text-xs tracking-widest uppercase">Layanan Klien 24/5</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Valetax MT5 Ready</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Siap Mulai Manajemen Akun Anda?</h2>
+                        <p class="text-gray-400 text-sm sm:text-base">Hubungi tim desk kami langsung di WhatsApp <span class="text-white font-semibold">087753419116</span> untuk verifikasi kompatibilitas broker Valetax, jadwal sesi, dan onboarding.</p>
+                    </div>
+                    <a data-wa-cta href="https://wa.me/6287753419116" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold transition-colors">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        Chat 087753419116
+                    </a>
+                </div>
+
+                <!-- Disclaimer Risiko -->
+                <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-5 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+                    <strong class="text-amber-300 uppercase tracking-wide">Disclaimer Risiko:</strong> Perdagangan forex dan CFD mengandung risiko tinggi dan tidak sesuai untuk semua investor. Kinerja masa lalu tidak menjamin hasil di masa depan. Gunakan dana dingin (minimal $100 USD) dan pahami sepenuhnya syarat serta ketentuan broker Valetax sebelum memulai.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================
+         FOOTER
+    ========================= -->
+    <footer class="border-t border-white/10 bg-dark-950/90 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm text-gray-400">
+            <div>
+                <div class="font-bold text-white">Apex Joki Trading</div>
+                <div class="text-xs mt-1">Platform: MT5 Valetax &amp; TradingView • Modal Minimum $100 USD</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-5">
+                <a data-wa-cta href="https://wa.me/6287753419116" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors font-medium">
+                    WhatsApp: 087753419116
+                </a>
+                <span>Senin – Jumat (08.00 – 23.00 WIB)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tombol WhatsApp Mengambang -->
+    <a data-wa-cta href="https://wa.me/6287753419116" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp 087753419116" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-extrabold shadow-2xl shadow-emerald-500/30 transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline text-sm">087753419116</span>
+    </a>
+
+    <script>
+        (function () {
+            const WA_NUMBER = '6287753419116';
+            const MIN_CAPITAL = 100;
+
+            const state = {
+                capital: MIN_CAPITAL,
+                pkg: 'Starter',
+                sharePct: 30,
+                ratePct: 18
+            };
+
+            const capitalInput = document.getElementById('capital-input');
+            const capitalRange = document.getElementById('capital-range');
+            const capitalNotice = document.getElementById('capital-notice');
+            const rateRange = document.getElementById('rate-range');
+            const rateLabel = document.getElementById('rate-label');
+            const summaryPkgBadge = document.getElementById('summary-pkg-badge');
+            const outCapital = document.getElementById('out-capital');
+            const outGross = document.getElementById('out-gross');
+            const outSharePct = document.getElementById('out-share-pct');
+            const outFee = document.getElementById('out-fee');
+            const outNet = document.getElementById('out-net');
+
+            function formatUsd(val) {
+                return Number(val).toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+
+            function clampCapital(raw) {
+                const parsed = Number(raw);
+                if (!Number.isFinite(parsed) || parsed < MIN_CAPITAL) {
+                    capitalNotice.textContent = `Modal disesuaikan ke minimum $${MIN_CAPITAL} USD.`;
+                    capitalNotice.classList.remove('hidden');
+                    return MIN_CAPITAL;
+                }
+                capitalNotice.classList.add('hidden');
+                return Math.min(50000, Math.round(parsed));
+            }
+
+            function buildWaMessage() {
+                const gross = (state.capital * state.ratePct) / 100;
+                const fee = (gross * state.sharePct) / 100;
+                const net = gross - fee;
+                const text = [
+                    'Halo Apex Joki Trading, saya ingin konsultasi joki trading akun MT5 Valetax.',
+                    `Paket: ${state.pkg} (Bagi hasil ${100 - state.sharePct}/${state.sharePct})`,
+                    `Modal: $${state.capital.toLocaleString('en-US')} USD (Min. $100 USD)`,
+                    `Target simulasi: ${state.ratePct}%/bln (Est. bersih +$${formatUsd(net)} USD)`
+                ].join('\n');
+                return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+            }
+
+            function syncWaLinks() {
+                const url = buildWaMessage();
+                document.querySelectorAll('[data-wa-cta]').forEach((el) => {
+                    el.setAttribute('href', url);
+                });
+            }
+
+            function syncPackageButtons() {
+                document.querySelectorAll('.pkg-btn').forEach((btn) => {
+                    const isActive = btn.dataset.package === state.pkg;
+                    btn.className = isActive
+                        ? 'pkg-btn py-3 px-3 rounded-xl border border-gold-500 bg-gold-500/15 text-gold-300 font-bold text-xs sm:text-sm transition-all'
+                        : 'pkg-btn py-3 px-3 rounded-xl border border-white/10 bg-dark-950/70 text-gray-300 hover:border-gold-500/40 font-bold text-xs sm:text-sm transition-all';
+                });
+            }
+
+            function render() {
+                const gross = (state.capital * state.ratePct) / 100;
+                const fee = (gross * state.sharePct) / 100;
+                const net = gross - fee;
+
+                capitalInput.value = state.capital;
+                capitalRange.value = Math.min(Number(capitalRange.max), state.capital);
+                rateRange.value = state.ratePct;
+                rateLabel.textContent = `${state.ratePct}% / bulan`;
+                summaryPkgBadge.textContent = state.pkg;
+                outCapital.textContent = `$${state.capital.toLocaleString('en-US')} USD`;
+                outGross.textContent = `+$${formatUsd(gross)} USD`;
+                outSharePct.textContent = `${state.sharePct}%`;
+                outFee.textContent = `-$${formatUsd(fee)} USD`;
+                outNet.textContent = `+$${formatUsd(net)} USD`;
+
+                syncPackageButtons();
+                syncWaLinks();
+            }
+
+            capitalRange.addEventListener('input', (e) => {
+                state.capital = clampCapital(e.target.value);
+                render();
+            });
+
+            capitalInput.addEventListener('input', (e) => {
+                const raw = Number(e.target.value);
+                if (Number.isFinite(raw) && raw >= MIN_CAPITAL) {
+                    capitalNotice.classList.add('hidden');
+                    state.capital = Math.min(50000, Math.round(raw));
+                    render();
+                }
+            });
+
+            capitalInput.addEventListener('blur', (e) => {
+                state.capital = clampCapital(e.target.value);
+                render();
+            });
+
+            rateRange.addEventListener('input', (e) => {
+                state.ratePct = Number(e.target.value) || 18;
+                render();
+            });
+
+            document.querySelectorAll('.rate-preset').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.ratePct = Number(btn.dataset.ratePreset) || 18;
+                    render();
+                });
+            });
+
+            document.querySelectorAll('.pkg-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.pkg = btn.dataset.package;
+                    state.sharePct = Number(btn.dataset.share) || 30;
+                    state.ratePct = Number(btn.dataset.rate) || 18;
+                    render();
+                });
+            });
+
+            document.querySelectorAll('.select-pkg-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.pkg = btn.dataset.selectPackage;
+                    state.sharePct = Number(btn.dataset.share) || 30;
+                    state.ratePct = Number(btn.dataset.rate) || 18;
+                    render();
+                    document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Toggle menu mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // FAQ Accordion
+            document.querySelectorAll('.faq-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('[data-lucide="chevron-down"]');
+                    const isHidden = content.classList.contains('hidden');
+                    content.classList.toggle('hidden', !isHidden);
+                    if (icon) {
+                        icon.classList.toggle('rotate-180', isHidden);
+                    }
+                )
+            )
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') (
+                window.lucide.createIcons();
+            )
+
+            render
+        }
+    </script>
+</body>
+</html>
